@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La noche de Massiel</title>
+<meta name="claude:search" content="Tarjeta de cumpleaños para Massiel en negro y dorado: un cielo que se gira, estrellas que al tocarlas muestran mensajes y escriben su nombre, y una carta animada para una mamá admirable.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#000000;color:#fff;font-family:Quicksand,sans-serif;font-weight:500;text-align:center;overflow:hidden}
+main{position:relative;height:100%}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+h1,.glow{font-family:"Great Vibes",cursive;font-weight:400;background:linear-gradient(90deg,#b8892e,#fff3c4,#e2b451,#ffffff,#b8892e);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:g 6s linear infinite;filter:drop-shadow(0 0 10px #e2b45199);line-height:1.6}
+@keyframes g{to{background-position:300%}}
+h1{position:absolute;top:8px;left:0;right:0;margin:0;font-size:clamp(34px,9vw,54px);pointer-events:none}
+#msg{position:absolute;bottom:24px;left:16px;right:16px;margin:auto;max-width:420px;padding:14px;border-radius:20px;background:#111111dd;border:1px solid #e2b451;font-size:18px;pointer-events:none}
+#abrir{position:absolute;top:54%;left:50%;translate:-50% -50%;width:240px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:700 20px Quicksand,sans-serif;text-shadow:0 0 8px #000}
+#abrir b{display:block;position:relative;height:155px;margin-bottom:18px;border-radius:12px;border:2px solid #e2b451;background:linear-gradient(32deg,#1c1c1c 49.5%,transparent 50%),linear-gradient(-32deg,#262626 49.5%,transparent 50%),#111;box-shadow:0 0 45px #e2b451;animation:s 1.6s ease-in-out infinite}
+#abrir b::before{content:"";position:absolute;inset:0 0 40% 0;background:#333;clip-path:polygon(0 0,100% 0,50% 100%)}
+#abrir b::after{content:"♥";position:absolute;top:60%;left:50%;translate:-50% -50%;width:46px;height:46px;line-height:46px;border-radius:50%;background:#e2b451;font-size:26px}
+@keyframes s{0%,50%,100%{transform:none}55%,65%,75%,85%{transform:rotate(-7deg) scale(1.05)}60%,70%,80%,90%{transform:rotate(7deg) scale(1.05)}}
+#carta{position:absolute;inset:5% 16px;max-width:440px;margin:auto;overflow:auto;padding:24px;border-radius:18px;background:#0c0c0c;color:#f6efe0;border:2px solid #e2b451;box-shadow:0 0 50px #e2b451;font-size:18px;line-height:1.6;animation:c 2.4s ease-out both}
+#carta i{font-style:normal;opacity:0;transition:opacity .4s}#carta i.v{opacity:1}
+@keyframes c{
+0%{transform:scale(.08) rotate(-540deg);clip-path:polygon(20% 8%,48% 0,80% 12%,100% 35%,88% 62%,96% 85%,68% 100%,42% 90%,14% 96%,0 68%,12% 45%,2% 22%);filter:brightness(.7) contrast(1.3)}
+35%{transform:scale(.45) rotate(8deg);clip-path:polygon(14% 4%,52% 12%,90% 2%,86% 32%,100% 58%,84% 98%,62% 86%,30% 100%,4% 88%,16% 60%,0 34%,10% 24%)}
+65%{transform:scale(1.04) rotate(-3deg);clip-path:polygon(2% 0,35% 5%,98% 1%,95% 33%,100% 66%,96% 100%,66% 95%,34% 100%,0 97%,5% 66%,0 33%,3% 20%);filter:brightness(.92)}
+100%{transform:none;clip-path:polygon(0 0,33% 0,100% 0,100% 33%,100% 66%,100% 100%,66% 100%,33% 100%,0 100%,0 66%,0 33%,0 15%)}}
+#carta h2{font-family:"Great Vibes",cursive;font-weight:400;color:#f0cd74;font-size:38px;line-height:1.3;margin:0}
+.cor{position:absolute;bottom:-40px;color:#e2b451;pointer-events:none;text-shadow:0 0 10px #e2b451;animation:sube 6s linear infinite}
+@keyframes sube{to{transform:translate(30px,-110vh) rotate(40deg);opacity:0}}
+#menu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:24px;background:#00000066}
+#menu .glow{margin:0;font-size:clamp(46px,13vw,76px)}
+#menu p{margin:0;font-size:19px;max-width:320px;text-shadow:0 0 8px #000}
+#entrar{font:700 20px Quicksand,sans-serif;color:#000;background:linear-gradient(90deg,#c99a3b,#fff0bd);border:0;border-radius:40px;padding:16px 32px;cursor:pointer;box-shadow:0 0 30px #e2b451}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#msg{padding:20px 18px;border:2px solid #e2b451;background:linear-gradient(160deg,#1d1608f2,#000000f2);box-shadow:0 0 35px #e2b45199,inset 0 0 25px #e2b45133;font:400 27px/1.35 "Great Vibes",cursive;color:#fff3c4;animation:m .8s ease-out}
+#msg.n{animation:m2 .8s ease-out}
+@keyframes m{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@keyframes m2{from{opacity:0;transform:translateY(20px) scale(.9)}}
+</style></head><body><main>
+<canvas id="c" tabindex="0" aria-label="Cielo. Flechas para girar, Enter para encender una estrella"></canvas>
+<h1 id="h">Tu noche, Massiel</h1>
+<p id="msg" aria-live="polite" hidden>Desliza para girar</p>
+<button id="abrir" hidden><b></b>¡Haz clic en la carta! 👆</button>
+<article id="carta" hidden><h2>¡Feliz cumpleaños, Massiel!</h2>
+<p>Massiel, eres una persona maravillosa, y hoy que es tu día quería decírtelo con calma.</p>
+<p>Me gusta cómo eres. Tienes una gran personalidad, de esas que no pasan desapercibidas, y una forma de ser que hace que todo se sienta más bonito.</p>
+<p>Me gusta cuando me dices para jugar, porque esos ratos contigo, que parecen sencillos, se disfrutan de verdad.</p>
+<p>Admiro cómo sobrellevas las cosas. Aun estando sola, sigues adelante, con fuerza y sin perder lo que te hace tú. Y sacar adelante a tu hija habla muy bien del corazón que tienes.</p>
+<p>Eres una chica maravillosa. Has pasado mucho tiempo sola, sacando fuerzas incluso cuando parecía que ya no quedaban, y aun así aquí estás, de pie y con tu esencia intacta.</p>
+<p>Hay que reconocerlo: te has esforzado muchísimo. Cada paso, cada sacrificio y cada día que no te rendiste cuentan, aunque nadie te haya aplaudido.</p>
+<p>Por eso hoy el aplauso es para ti. Para la mujer valiente, la de la gran personalidad, la que sabe levantarse y todavía tiene ganas de reír y de jugar.</p>
+<p>Deseo que no todo tenga que ser lucha, y que la vida te regale calma, compañía bonita y alguien que te diga seguido lo mucho que vales.</p>
+<p>Ojalá nunca dudes de lo que vales. Eres fuerte, eres especial y mereces cosas muy bonitas.</p>
+<p>Que este año te traiga salud, tranquilidad, sueños cumplidos y muchos motivos para reír.</p>
+<p>Feliz cumpleaños. Sigue siendo así, tan tú. 🖤✨</p></article>
+<div id="menu"><h2 class="glow">Para una mujer que brilla</h2><p>Una noche creada especialmente para ti, Massiel 🖤</p><button id="entrar">Entrar a mi noche ✨</button><p>Sube el volumen 🔊</p></div>
+</main>
+<script>
+const L=[
+[[-1,1.4],[-1,-1.4],[0,0],[1,-1.4],[1,1.4]],
+[[-1,1.4],[-.5,0],[0,-1.4],[.5,0],[1,1.4]],
+[[1,-1.4],[-1,-.6],[1,.6],[-1,1.4]],
+[[1,-1.4],[-1,-.6],[1,.6],[-1,1.4]],
+[[0,-1.4],[0,0],[0,1.4]],
+[[1,-1.4],[-1,-1.4],[-1,0],[.6,0],[-1,1.4],[1,1.4]],
+[[-1,-1.4],[-1,0],[-1,1.4],[1,1.4]]];
+const C4=[[0,1],[1,2],[2,3]],C5=[...C4,[3,4]];
+const E=[C5,[...C5,[1,3]],C4,C4,[[0,1],[1,2]],[[0,1],[1,2],[2,3],[2,4],[4,5]],C4];
+const T=["Massiel, eres una persona maravillosa, y quería que hoy lo sintieras de verdad", "Me gusta cómo eres: auténtica, sin necesidad de aparentar nada", "Tienes una personalidad tan grande que se nota apenas apareces", "Me gusta tu forma de ser, esa que hace bonitos los ratos más sencillos", "Cuando me dices para jugar, me sacas una sonrisa sin que te des cuenta", "Admiro cómo sobrellevas las cosas, incluso cuando te toca hacerlo sola", "Eres una mujer fuerte, con un carácter que brilla por sí solo", "Tienes algo especial que no se copia: simplemente eres tú", "Incluso en los días difíciles sigues adelante, y eso dice mucho de ti", "Qué bonito es coincidir con alguien como tú", "Tu risa merece sonar muchas veces este año", "Mereces que te valoren, te cuiden y te hablen bonito", "Eres valiente, divertida y de buen corazón. Qué gran combinación", "Que nunca dudes de lo mucho que vales como mujer y como persona", "Sacas adelante a tu hija y, aun así, sigues teniendo esa luz tan tuya", "Ojalá te vieras como yo te veo: verías a una mujer increíble", "Que tus sueños también tengan su momento, porque te lo has ganado", "Nunca cambies esa forma de ser que te hace tan única", "Feliz cumpleaños a una mujer que vale oro"];
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),P=Math.PI*2,A=P/7;
+const bg=Array.from({length:2600},()=>[Math.random()*P,Math.random()*1.6-.3,Math.random()*2+.5,'#fff']);
+const on=L.map(()=>new Map());let W,H,yaw=0,pit=0,n=0,end=0,hits=[],down,fw=[],t0,p=0,go=false;
+$('h').hidden=true;$('entrar').onclick=()=>{go=true;$('menu').hidden=true;$('h').hidden=false};
+const wrap=a=>((a+Math.PI)%P+P)%P-Math.PI;
+function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',size);size();
+function star(x,y,r,col){g.fillStyle=col;g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}
+function draw(t){const R=W/1.2,s=Math.min(W*.3,H*.17),k=end?Math.min((t-end)/2500,1):0,z=Math.min(W,600)*.045;
+if(!go){t0=t;yaw=t/6000}else if(p<1){p=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.max(0,Math.min((t-t0)/7000,1));yaw=-2*P*Math.pow(1-p,3);if(p===1){yaw=0;$('h').textContent='Gira tu cielo';$('msg').hidden=false}}
+g.shadowBlur=0;g.fillStyle=`rgb(${24*k},${18*k},${6*k})`;g.fillRect(0,0,W,H);
+bg.forEach(([a,y,r,col],i)=>{g.globalAlpha=.5+.5*Math.sin(t/500+i);g.fillStyle=col;g.fillRect(W/2+wrap(a-yaw)*R,(y+pit*.4)*H,r*(1+k),r*(1+k))});g.globalAlpha=1;
+for(let k=0;k<7;k++){const x=W/2+wrap(k*P/7-yaw)*R,y=H*(.2+(k*.37)%.65),r=W*.45,n2=g.createRadialGradient(x,y,0,x,y,r);n2.addColorStop(0,['#e2b45126','#ffffff12','#8a6a2a26'][k%3]);n2.addColorStop(1,'#0000');g.fillStyle=n2;g.fillRect(x-r,y-r,2*r,2*r)}
+[[.5,.16,30,'#e2b451',1],[1.3,.8,44,'#777',0],[3.2,.82,34,'#d8d8d8',1],[4.3,.15,40,'#b8892e',0]].forEach(([a,y,r,col,an])=>{const x=W/2+wrap(a-yaw)*R,yy=H*y+Math.sin(t/900+a)*8,gr=g.createRadialGradient(x-r*.4,yy-r*.4,2,x,yy,r);gr.addColorStop(0,'#fff');gr.addColorStop(.3,col);gr.addColorStop(1,'#000');g.fillStyle=gr;g.beginPath();g.arc(x,yy,r,0,P);g.fill();if(an){g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.ellipse(x,yy,r*1.7,r*.4,-.3,-.4,Math.PI+.4);g.stroke()}});
+[[.75,.75,'🖤',48],[1.9,.17,'👑',40],[2.9,.74,'🌹',46],[3.9,.22,'🦋',44],[5,.7,'🎂',46],[5.9,.2,'🌙',46]].forEach(([a,y,em,s2])=>{g.save();g.translate(W/2+wrap(a-yaw)*R,H*y+Math.sin(t/700+a)*16);g.rotate(Math.sin(t/1400+a)*.4);g.font=s2+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(em,0,0);g.restore()});
+const q=(t%3500)/900;if(q<1){const x=W*(1-q*1.2),y=H*(.05+q*.4);g.strokeStyle='#fff';g.lineWidth=2;g.globalAlpha=1-q;g.beginPath();g.moveTo(x,y);g.lineTo(x+70,y-24);g.stroke()}
+g.globalAlpha=Math.max(0,(p-.7)/.3);hits=[];
+L.forEach((pts,i)=>{const d=wrap(i*A-yaw),p=pts.map(([u,v])=>{const x=W/2+d*R+u*s,y=H*(.48+pit*.5)+v*s;return[x+(W/2+(i-3)*z*2.9+u*z-x)*k,y+(H*.17+v*z-y)*k]});
+g.strokeStyle='#f0cd74';g.lineWidth=3;g.shadowColor='#e2b451';g.shadowBlur=18;
+E[i].forEach(([a,b])=>{if(on[i].has(a)&&on[i].has(b)){const ta=on[i].get(a),tb=on[i].get(b),q=Math.max(0,Math.min((t-Math.max(ta,tb))/1200,1)),[o,f]=ta<=tb?[p[a],p[b]]:[p[b],p[a]],x=o[0]+(f[0]-o[0])*q,y=o[1]+(f[1]-o[1])*q;g.beginPath();g.moveTo(...o);g.lineTo(x,y);g.stroke();if(q<1)star(x,y,9,'#fff')}});
+p.forEach(([x,y],j)=>{const lit=on[i].has(j);star(x,y,end?9:lit?15:12+3*Math.sin(t/250+j),lit?'#f0cd74':'#bbb');hits.push([x,y,i,j])})});
+if(!end&&p===1){let i=-1;L.forEach((l,k)=>{if(on[k].size<l.length&&(i<0||Math.abs(wrap(k*A-yaw))<Math.abs(wrap(i*A-yaw))))i=k});
+if(i>=0){const j=L[i].findIndex((_,j)=>!on[i].has(j)),h=hits.find(q=>q[2]===i&&q[3]===j),b=Math.sin(t/180)*7,vis=h[0]>20&&h[0]<W-20,der=wrap(i*A-yaw)>0;
+g.save();if(vis)g.translate(h[0],h[1]-24+b);else{g.translate(der?W-14+b:14-b,H*.5);g.rotate(der?-Math.PI/2:Math.PI/2)}
+g.fillStyle='#ffffff';g.shadowColor='#ffffff';g.beginPath();[[0,0],[-15,-18],[-6,-18],[-6,-40],[6,-40],[6,-18],[15,-18]].forEach(v=>g.lineTo(...v));g.fill();g.restore();
+g.font='700 18px Quicksand,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.shadowColor='#000';g.shadowBlur=6;if(vis)g.fillText('Haz clic aquí',Math.max(70,Math.min(W-70,h[0])),h[1]-72+b);else g.fillText(der?'Desliza hacia allá':'Vuelve hacia allá',der?W-90:90,H*.5-28)}}
+if(k===1){const y=H*.34;g.shadowColor='#f0cd74';g.shadowBlur=25;star(W/2-18,y,24,'#f0cd74');star(W/2+22,y+16,13,'#fff');g.shadowBlur=0;g.font='700 16px Quicksand,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText('Brilla, Massiel',W/2,y+52)}
+fw.forEach(q=>{q[0]+=q[2];q[1]+=q[3];q[3]+=.03;q[4]--;star(q[0],q[1],4,q[5])});fw=fw.filter(q=>q[4]>0);
+if(end&&fw.length<150&&Math.random()<.05){const x=Math.random()*W,y=Math.random()*H*.6,col=['#f0cd74','#fff','#b8892e'][Math.random()*3|0];for(let i=0;i<40;i++){const a=Math.random()*P,v=Math.random()*3+1;fw.push([x,y,Math.cos(a)*v,Math.sin(a)*v,70,col])}}
+requestAnimationFrame(draw)}
+let au;
+function tono(f,d,v,dur,hasta){if(!au)return;const t=au.currentTime+d,o=au.createOscillator(),a=au.createGain();o.frequency.setValueAtTime(f,t);if(hasta)o.frequency.exponentialRampToValueAtTime(hasta,t+dur);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.05);a.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(a).connect(au.destination);o.start(t);o.stop(t+dur)}
+function audio(){try{if(au){au.resume();return}au=new(window.AudioContext||window.webkitAudioContext)();au.resume();
+const bus=au.createGain(),eco=au.createDelay(2),fb=au.createGain(),lp=au.createBiquadFilter();eco.delayTime.value=.65;fb.gain.value=.5;lp.frequency.value=2200;bus.connect(au.destination);bus.connect(eco);eco.connect(lp).connect(fb).connect(eco);lp.connect(au.destination);
+const nota=(f,d,dur,v,at)=>{const t=au.currentTime+d,o=au.createOscillator(),a=au.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+at);a.gain.linearRampToValueAtTime(0,t+dur);o.connect(a).connect(bus);o.start(t);o.stop(t+dur)};
+const ac=[[146.8,220,277.2,370],[123.5,185,293.7,370],[98,196,246.9,370],[110,220,277.2,329.6]],mel=[[740,880,1109,880],[740,587,740,988],[988,784,740,587],[659,880,1109,1319]];let k=0;
+const toca=()=>{if(au.state!=='running')return;const i=k++%4;ac[i].forEach(f=>{nota(f,0,9,.03,3);nota(f*1.004,0,9,.02,3)});mel[i].forEach((f,j)=>nota(f,1+j*1.6,2.8,.045,.08));nota(2349,4+Math.random()*3,2,.012,.02)};
+au.resume().then(toca);setInterval(toca,7500)}catch(e){}}
+['pointerdown','pointerup','keydown'].forEach(ev=>addEventListener(ev,audio,true));
+function light(i,j){const sig=j+1;if(sig<L[i].length&&!on[i].has(j))on[i].set(sig,performance.now());if(end||on[i].has(j))return;on[i].set(j,performance.now());const nota=[523,587,659,784,880][n%5];tono(nota,0,.15,1.4);tono(nota*2,.08,.06,1.2);tono(300,0,.05,1.2,1800);$('msg').classList.toggle('n');$('msg').textContent='✨ '+T[n++%T.length];
+if(on.every((o,k)=>o.size===L[k].length)){end=performance.now();[523,659,784,1047,1319,1568,2093].forEach((f,k)=>tono(f,.5+k*.18,.12,2.5));$('h').textContent='¡Massiel!';setTimeout(()=>{$('abrir').hidden=false;$('msg').hidden=true;$('msg').textContent='Tienes una carta 🖤'},3000)}
+else{const f=on.filter((o,k)=>o.size===L[k].length).length;$('h').textContent=f?'Letras: '+f+' de 7':'Gira tu cielo';}}
+c.onpointerdown=e=>{if(p<1)return;down={x:e.clientX,y:e.clientY,yaw,pit,m:0};c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!down||end)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m=Math.max(down.m,Math.hypot(dx,dy));yaw=down.yaw-dx*1.2/W;pit=Math.max(-.25,Math.min(.25,down.pit+dy/H))};
+c.onpointerup=e=>{if(down&&down.m<10){const r=c.getBoundingClientRect(),h=hits.find(([x,y])=>Math.hypot(x-e.clientX+r.left,y-e.clientY+r.top)<28);if(h)light(h[2],h[3])}down=null};
+c.onpointercancel=()=>down=null;
+c.onkeydown=e=>{if(p<1)return;if(e.key==='ArrowLeft')yaw-=.15;if(e.key==='ArrowRight')yaw+=.15;if(e.key==='Enter'){const i=(Math.round(yaw/A)%7+7)%7,j=L[i].findIndex((_,j)=>!on[i].has(j));if(j>=0)light(i,j)}};
+function hoja(){audio();if(!au)return;const n=au.sampleRate*.9,b=au.createBuffer(1,n,au.sampleRate),d=b.getChannelData(0);let e=0;for(let i=0;i<n;i++){if(i%700===0)e=Math.random();d[i]=(Math.random()*2-1)*e*Math.sin(Math.PI*i/n)}const s=au.createBufferSource(),f=au.createBiquadFilter(),a=au.createGain();s.buffer=b;f.type='highpass';f.frequency.value=1800;a.gain.value=.3;s.connect(f).connect(a).connect(au.destination);s.start()}
+function escribir(){const C=$('carta'),ls=[];C.querySelectorAll('h2,p').forEach(el=>{const txt=el.textContent;el.textContent='';txt.split(' ').forEach(w=>{const s=document.createElement('span');s.style.whiteSpace='nowrap';for(const ch of w){const i=document.createElement('i');i.textContent=ch;s.appendChild(i);ls.push(i)}el.append(s,' ')})});
+let k=0,auto=true;const paso=()=>{const i=ls[k++];if(!i)return;i.className='v';if(auto&&i.offsetTop>C.scrollTop+C.clientHeight-50)C.scrollTop=i.offsetTop-C.clientHeight+80;setTimeout(paso,35)};setTimeout(paso,2400);
+C.addEventListener('touchstart',()=>auto=false,{passive:true});C.addEventListener('wheel',()=>auto=false,{passive:true});C.ondblclick=()=>ls.forEach(i=>i.className='v')}
+$('abrir').onclick=()=>{for(let k=0;k<16;k++){const s=document.createElement('span');s.className='cor';s.textContent=k%3?'✦':'♥';s.style.left=Math.random()*95+'%';s.style.fontSize=16+Math.random()*22+'px';s.style.animationDelay=2+Math.random()*5+'s';document.querySelector('main').appendChild(s)}hoja();escribir();$('abrir').hidden=$('msg').hidden=true;$('carta').hidden=false};
+requestAnimationFrame(draw);
+</script></body></html>
